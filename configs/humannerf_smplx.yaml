@@ -1,0 +1,54 @@
+task: 'wild'
+subject: 'aggelina'
+experiment: 'adventure'
+
+##############################################3
+## Network Specs
+
+# non-rigid motion mlp
+non_rigid_motion_mlp:
+  kick_in_iter: 100000
+  full_band_iter: 200000
+  condition_code_size: 63  # 63 # 162
+
+# pose decoder
+pose_decoder:
+  kick_in_iter: 20000
+  embedding_size: 63  # 63 # 162
+  total_bones: 22
+
+# hand mlp
+hand_mlp:
+  kick_in_iter: 0  # 5000
+  condition_code_size: 90  # 90 # 153
+  mlp_width: 128
+  mlp_depth: 6
+  skips: [4]
+
+# face mlp
+face_mlp:
+  kick_in_iter: 0  # 1000  # 0
+  condition_code_size: 13  # 13
+
+patch:
+  sample_subject_ratio: 0.8
+  sample_hand_ratio: 0.2
+  sample_arm_ratio: 0.4
+  N_patches: 6
+  size: 32      # [Patch] size of patch
+
+total_bones: 22  # 22 # 55
+# total_bones_hands: 30  # 22
+
+train:
+  # lr: 0.001
+  maxiter: 400000
+  lossweights:
+    lpips: 1.0
+    mse: 0.2
+    # mse_hands: 5
+    seg: 0.05
+
+
+bgcolor: [255., 255., 255.]
+resize_img_scale: 0.5
